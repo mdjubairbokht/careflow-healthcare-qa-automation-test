@@ -110,8 +110,9 @@ careflow-healthcare-qa-automation-test/
 - Automated positive/negative API cases and state transitions
 - Parameterized HTTP input and schema contracts
 - Browser automation covering real UI-to-API workflows
-- CI artifact upload for test results
+- **CI with GitHub Actions:** linting, API tests and browser tests run on every push and pull request.
 - Accessible form labels and user-facing feedback
+- **95% coverage minimum:** the build fails if API test coverage drops below it.
 
 ## Scope and limitations
 
