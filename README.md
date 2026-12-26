@@ -252,69 +252,24 @@ Open the following URLs:
 | ReDoc | http://127.0.0.1:8000/redoc |
 
 ---
+Limitations and Responsible Use
+CareFlow is a demonstration application, not a production healthcare system.
 
-## Run Automated Tests
+It does not currently implement all controls required for real patient information, including:
+- Production authentication and authorization.
+- Role-based access control.
+- Comprehensive data encryption.
+- Audit logging.
+- HIPAA compliance.
+- Real FHIR integrations.
+- Production EHR interoperability.
+Only fictional, synthetic data should be used.
 
-### API Regression Tests
+Developer: Md Jubair Bokht
 
-```bash
-python -m pytest tests/api -v
-```
+GitHub: mdjubairbokht
 
-### Browser End-to-End Tests
+Repository: CareFlow Healthcare QA Automation
 
-Install Chromium:
-
-```bash
-python -m playwright install chromium
-```
-
-Run the UI test runner:
-
-```bash
-python scripts/run_ui_tests.py
-```
-
-### Complete Test Suite
-
-```bash
-python -m pytest -v
-```
-
-### Optional Code Quality and Coverage
-
-If Ruff and pytest-cov are installed and configured:
-
-```bash
-ruff check .
-
-python -m pytest tests/api --cov
-```
-
----
-
-## CI/CD Pipeline
-
-The project includes a GitHub Actions workflow:
-
-`.github/workflows/qa-tests.yml`
-
-The workflow provides automated execution of configured quality checks and regression tests.
-
-**View workflow execution:**
-
-[CareFlow GitHub Actions](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions)
-
-Check the latest workflow run for actual job results.
-
----
-
-## Docker
-
-Build and start the application:
-
-```bash
-docker compose up --build
-```
-
-Open
+License
+This project is licensed under the MIT License. See LICENSE for details.
