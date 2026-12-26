@@ -1,17 +1,33 @@
-# CareFlow QA: Test Automation for a Healthcare Scheduling App
+# CareFlow QA | Healthcare Scheduling Test Automation
 
-[![QA Automation](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml/badge.svg?branch=main)](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml)
 
-A QA portfolio project by Jubair Bokht. It contains a small appointment scheduling app and the automated tests that check it, through both the API and the browser. All patients are fictional.
+[![QA Automation](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml/badge.svg)](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml)
 
-- **About 50 automated tests**, written in Python with Pytest and Playwright
-- **98% of the app's code covered** by the API tests, and the build fails below 95%
-- **Every code push and pull request** is linted and tested in GitHub Actions
-- **Every requirement is matched to its tests** in a [traceability matrix](docs/TRACEABILITY.md)
+CareFlow is a large healthcare scheduling app with a complete automated test suite around it. It shows how I approach QA: test the rules, test what the user sees, and run every check on each change.
+
+**Built with:** Python, FastAPI, SQLite, Pytest, Playwright, Docker and GitHub Actions
+
+*All patient data is made up. This is a portfolio project, not a medical system.*
 
 ![The CareFlow page refusing a second booking for the same patient, date and department](docs/images/double-booking-rejected.png)
 
 *The app refusing a double booking. Before the fix below, it saved both appointments.*
+
+## What the app does
+
+- **Patients:** register patients in the browser, and search them or view their history through the API.
+- **Appointments:** book and cancel in the browser, and reschedule through the API.
+- **Booking rules:** past dates, impossible dates and double bookings are refused with a clear message.
+- **Live counts:** patient and appointment totals update on the page.
+- **API docs:** interactive documentation is generated automatically.
+
+## What the tests cover
+
+- **Bad input:** missing, too short, too long or badly formatted values.
+- **Business rules:** double bookings, past dates and appointments that were already cancelled.
+- **Security basics:** input written to look like SQL injection.
+- **Real user journeys:** registering, booking and cancelling in a real browser.
+- **Saved data:** changes are still there after a page reload.
 
 ## Bugs found and fixed
 
@@ -24,18 +40,6 @@ A QA portfolio project by Jubair Bokht. It contains a small appointment scheduli
 | Browser tests failed even when the app worked | A test suite that fails for the wrong reason can't be trusted | [PR #3](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/pull/3) |
 
 PR #2 has a full bug report for each booking bug: severity, steps to reproduce, expected and actual results, and cause. Each app bug now has a regression test.
-
-## What is tested
-
-| Layer | Tools | Examples |
-|---|---|---|
-| API | Pytest, FastAPI TestClient | Validation, missing records, booking rules, SQL injection-like input, saved data |
-| Browser | Playwright, Chromium | Registering, scheduling, cancelling, error messages |
-| Code quality | Ruff, coverage.py | Likely mistakes, import order, minimum coverage |
-
-- **Independent API tests.** Each one starts with its own empty database, so tests can't affect each other.
-- **Evidence for failures.** A failing browser test saves a screenshot and a step-by-step Playwright trace, which CI uploads.
-- **Dates that don't expire.** Booking tests count from today instead of relying on fixed future dates.
 
 ## Where to look first
 
