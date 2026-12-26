@@ -193,9 +193,18 @@ def create_app(db_path=None):
 const msg=document.querySelector('#message');
 const nextWeek=new Date();nextWeek.setDate(nextWeek.getDate()+7);
 document.querySelector('#date').value=[nextWeek.getFullYear(),String(nextWeek.getMonth()+1).padStart(2,'0'),String(nextWeek.getDate()).padStart(2,'0')].join('-');
-async function request(path,options={}){const r=await fetch(path,{headers:{'Content-Type':'application/json'},...options});const data=await r.json();if(!r.ok)throw Error(data.detail||'Request failed');return data}
+
+function errorText(detail){
+  if(Array.isArray(detail)) return detail.map(e=>`${e.loc.at(-1)}: ${e.msg}`).join(', ');
+  return detail||'Request failed';
+}
+
+async function request(path,options={}){const r=await fetch(path,{headers:{'Content-Type':'application/json'},...options});const data=await r.json();if(!r.ok)throw Error(errorText(data.detail));return data}
+
 async function refresh(){const patients=await request('/api/patients');document.querySelector('#patient').innerHTML=patients.map(p=>`<option value="${p.id}">${p.id}: ${escapeHtml(p.name)}</option>`).join('');const a=await request('/api/appointments');document.querySelector('#appointments').innerHTML=a.map(x=>`<tr><td>${x.id}</td><td>${x.patient_id}</td><td>${x.date}</td><td>${escapeHtml(x.department)}</td><td>${x.status}</td><td>${x.status==='scheduled'?`<button type="button" data-cancel="${x.id}" aria-label="Cancel appointment ${x.id}">Cancel</button>`:'—'}</td></tr>`).join('');const m=await request('/api/metrics');document.querySelector('#metrics').textContent=`Patients: ${m.patients} · Scheduled: ${m.scheduled} · Cancelled: ${m.cancelled}`}
+
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
 document.querySelector('#appointments').addEventListener('click',async e=>{const id=e.target.dataset.cancel;if(!id)return;try{await request(`/api/appointments/${id}/cancel`,{method:'PATCH'});msg.textContent='Appointment cancelled successfully';await refresh()}catch(err){msg.textContent=err.message}});
 document.querySelector('#patient-form').addEventListener('submit',async e=>{e.preventDefault();try{await request('/api/patients',{method:'POST',body:JSON.stringify({name:document.querySelector('#name').value,birth_date:document.querySelector('#birth').value})});msg.textContent='Patient registered successfully';await refresh()}catch(err){msg.textContent=err.message}});
 document.querySelector('#appointment-form').addEventListener('submit',async e=>{e.preventDefault();try{await request('/api/appointments',{method:'POST',body:JSON.stringify({patient_id:Number(document.querySelector('#patient').value),date:document.querySelector('#date').value,department:document.querySelector('#department').value})});msg.textContent='Appointment scheduled successfully';await refresh()}catch(err){msg.textContent=err.message}});refresh();
