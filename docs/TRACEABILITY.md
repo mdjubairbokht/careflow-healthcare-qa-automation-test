@@ -30,7 +30,7 @@
 | R-26 | Reject a blank department | `test_blank_department_rejected` | API |
 | R-27 | Cancel an appointment through UI, without changing others | `test_cancel_appointment_in_browser`, `test_cancelling_one_appointment_leaves_others_scheduled`, `test_cancelled_status_survives_page_reload` | UI |
 | R-28 | Update the counts on the page after a cancellation | `test_cancellation_updates_counts` | UI |
-| R-29 | Show a clear message in the UI when a request is rejected | `test_future_birth_date_shows_error`, `test_blank_patient_name_shows_error`, `test_blank_department_shows_error`, `test_already_cancelled_appointment_shows_error` | UI |
+| R-29 | Show a clear message in the UI when a request is rejected | `test_future_birth_date_shows_error`, `test_blank_patient_name_shows_error`, `test_blank_department_shows_error`, `test_already_cancelled_appointment_shows_error`, `test_past_appointment_date_shows_error`, `test_double_booking_shows_error` | UI |
 | R-30 | Stop an empty required field in the browser before sending | `test_missing_patient_name_is_stopped_by_the_browser` | UI |
 | R-31 | Show a readable message when a field is too short (known bug, expected to fail until fixed) | `test_too_short_department_shows_readable_error` | UI |
 | R-32 | Save a screenshot and trace when a browser test fails | `test_failing_test_saves_screenshot_and_trace` | UI |
