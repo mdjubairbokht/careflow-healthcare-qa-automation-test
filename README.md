@@ -1,7 +1,7 @@
 # CareFlow QA | Healthcare Scheduling Test Automation
 
 
-[![QA Automation](https://github.com/OWNER/REPO/actions/workflows/qa-tests.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/qa-tests.yml)
+[![QA Automation](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml/badge.svg)](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml)
 
 **A test full-stack QA portfolio project:** FastAPI + SQLite healthcare scheduling app, REST API regression suite with Pytest, Playwright browser E2E tests, Docker, and GitHub Actions. Built to demonstrate software QA engineering skills to recruiters and faculty. **Synthetic data only; not Epic software.**
 
@@ -88,7 +88,7 @@ This is a self-contained **demonstration application**, not a production EHR. It
 
 ## Publishing to GitHub
 
-Create a new public repository, upload all files **including `.github`**, and replace `OWNER/REPO` in the badge above with your actual GitHub account and repository name. Pin the repository on your profile once the CI workflow passes.
+Create a new public repository, upload all files **including `.github`**, and change the account and repository name in the badge above to match your own copy. Pin the repository on your profile once the CI workflow passes.
 
 ## License
 MIT. This project is for learning and portfolio demonstration.
