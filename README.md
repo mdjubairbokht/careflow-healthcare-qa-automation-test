@@ -3,7 +3,7 @@
 
 [![QA Automation](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml/badge.svg)](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml)
 
-CareFlow is a small healthcare scheduling app with a complete automated test suite around it. It shows how I approach QA: test the rules, test what the user sees, and run every check on each change.
+CareFlow is a large healthcare scheduling app with a complete automated test suite around it. It shows how I approach QA: test the rules, test what the user sees, and run every check on each change.
 
 **Built with:** Python, FastAPI, SQLite, Pytest, Playwright, Docker and GitHub Actions
 
