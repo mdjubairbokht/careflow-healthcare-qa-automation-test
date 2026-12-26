@@ -295,76 +295,11 @@ The build fails if API tests cover less than 95% of the application code.
 
 ---
 
-## CI/CD Pipeline
-
-The project includes a GitHub Actions workflow:
-
-`.github/workflows/qa-tests.yml`
-
-It runs linting, API tests and browser tests on every push and pull request. When a browser test fails, it saves a screenshot and a Playwright trace.
-
-**View workflow execution:**
-
-[CareFlow GitHub Actions](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions)
-
----
-
-## Docker
-
-Build and start the application:
-
-```bash
-docker compose up --build
-```
-
-Access the application:
-
-[http://localhost:8000](http://localhost:8000)
-
-Stop the containers:
-
-```bash
-docker compose down
-```
-
-The Docker Compose configuration uses a named volume for demo database persistence.
-
----
-
-## QA Documentation
-
-The `docs/` directory contains supporting quality engineering documentation.
-
-| Document                  | Purpose                                 |
-| ------------------------- | --------------------------------------- |
-| `TEST_PLAN.md`            | Testing scope, objectives, and approach |
-| `TRACEABILITY.md`         | Requirement-to-test mapping             |
-| `REAL_WORLD_SCENARIOS.md` | Healthcare scheduling scenarios         |
-| `DEFECT_TEMPLATE.md`      | Structured defect reporting             |
-| `ARCHITECTURE.md`         | Application architecture documentation  |
-| `DEVELOPMENT.md`          | Failure traces and dependency updates   |
-
----
-
-## Engineering Roadmap
-
-Planned improvements to make the framework more maintainable and comprehensive:
-
-- [ ] Implement a reusable API automation client.
-- [ ] Introduce Playwright Page Object Model.
-- [ ] Expand boundary-value and negative testing.
-- [ ] Add database integrity and transaction validation.
-- [ ] Expand browser coverage.
-- [ ] Introduce accessibility testing.
-- [ ] Improve CI reporting and diagnostics.
-
----
-
 ## Limitations and Responsible Use
 
-CareFlow is a demonstration application designed for learning and portfolio purposes.
+CareFlow is a demonstration application, not a production healthcare system.
 
-It does not implement all security and privacy controls required for a production healthcare system, including:
+It does not currently implement all controls required for real patient information, including:
 
 - Production authentication and authorization.
 - Role-based access control.
@@ -376,30 +311,13 @@ It does not implement all security and privacy controls required for a productio
 
 Only fictional, synthetic data should be used.
 
-A production healthcare system requires professional security, privacy, compliance, and clinical workflow validation.
-
 ---
 
-## About This Project
+**Developer:** Md Jubair Bokht
 
-CareFlow Healthcare QA Automation is an independent portfolio project demonstrating practical software quality engineering.
-
-It highlights my approach to:
-
-- REST API test automation.
-- Browser-based end-to-end testing.
-- Functional and negative testing.
-- Business rule validation.
-- Test planning and traceability.
-- CI/CD automation.
-
-**Developer:** Jubair Bokht
-
-**GitHub:** [github.com/mdjubairbokht](https://github.com/mdjubairbokht)
+**GitHub:** [mdjubairbokht](https://github.com/mdjubairbokht)
 
 **Repository:** [CareFlow Healthcare QA Automation](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test)
-
----
 
 ## License
 
