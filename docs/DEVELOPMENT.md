@@ -53,16 +53,20 @@ The app saves to `demo.db` in the project folder. Stop the app and delete that f
 ## Project structure
 
 ```text
-app/main.py                The scheduling app: FastAPI routes and the web page
-tests/api/                 API tests
-tests/ui/                  Browser tests (Playwright)
-scripts/run_ui_tests.py    Starts a test server and runs the browser tests
-requirements.in            Direct dependencies and accepted version ranges
-requirements.txt           Exact pinned versions (generated)
-pyproject.toml             Lint and coverage settings
-pytest.ini                 Pytest settings
-.github/workflows/         CI: linting, API tests and browser tests
-docs/                      Test plan, traceability, architecture, defect template, scenarios
-Dockerfile                 Container build
-docker-compose.yml         Local container setup
+careflow-healthcare-qa-automation-test/
+├── app/
+│   └── main.py              The web app: pages, API and booking rules
+├── tests/
+│   ├── api/                 Tests for the API and booking rules
+│   └── ui/                  Tests that use the app in a real browser
+├── scripts/
+│   └── run_ui_tests.py      Starts the app and runs the browser tests
+├── docs/                    Test plan, traceability, defect template, scenarios and architecture
+├── .github/workflows/       Runs every check automatically on GitHub
+├── pyproject.toml           Code check and coverage settings
+├── pytest.ini               Test settings
+├── requirements.txt         Exact package versions to install
+├── requirements.in          Package list that requirements.txt is built from
+├── Dockerfile               Builds the app as a container
+└── docker-compose.yml       Starts the container with one command
 ```
