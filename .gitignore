@@ -29,6 +29,9 @@ playwright-report/
 test-results/
 reports/
 report.html
+.coverage
+htmlcov/
+.ruff_cache/
 
 
 

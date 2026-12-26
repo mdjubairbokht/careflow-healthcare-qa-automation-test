@@ -4,9 +4,10 @@ All patient records are synthetic. This is not Epic software or a clinical syste
 """
 import os
 import sqlite3
-from datetime import date as Date
 from contextlib import contextmanager
+from datetime import date as Date
 from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
@@ -118,8 +119,8 @@ def create_app(db_path=None):
     def reschedule_appointment(appointment_id: int, new_date: str):
         try:
             Date.fromisoformat(new_date)
-        except ValueError:
-            raise HTTPException(status_code=422, detail='Invalid date')
+        except ValueError as error:
+            raise HTTPException(status_code=422, detail='Invalid date') from error
         with connect() as conn:
             row = conn.execute('SELECT * FROM appointments WHERE id=?', (appointment_id,)).fetchone()
             if row is None:

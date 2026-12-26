@@ -1,5 +1,6 @@
 import pytest
 
+
 @pytest.fixture
 def patient_id(client):
     r = client.post('/api/patients', json={'name':'Taylor Synthetic','birth_date':'1992-06-02'})
