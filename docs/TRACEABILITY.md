@@ -14,6 +14,10 @@
 | R-10 | Reject invalid appointment date format | `test_invalid_appointment_date_rejected` | API |
 | R-11 | Register patient through UI | `test_register_patient_in_browser` | UI |
 | R-12 | Schedule appointment through UI | `test_schedule_appointment_in_browser` | UI |
+| R-13 | Reject impossible birth dates | `test_impossible_birth_date_is_rejected` | API |
+| R-14 | Reject impossible appointment dates | `test_impossible_appointment_date_is_rejected` | API |
+| R-15 | Reject appointments in the past | `test_past_appointment_is_rejected`, `test_appointment_cannot_be_moved_into_the_past`, `test_appointment_today_is_allowed` | API |
+| R-16 | Reject booking the same appointment twice | `test_duplicate_appointment_is_rejected`, `test_appointment_cannot_be_moved_onto_a_duplicate`, `test_similar_appointments_are_not_duplicates`, `test_cancelled_appointment_can_be_booked_again`, `test_rescheduling_to_the_same_day_is_allowed` | API |
 | R-17 | Publish an OpenAPI description of the patient and appointment endpoints | `test_health_and_openapi_contract` | API |
 | R-18 | Search patients by name, ignoring case | `test_patient_search_is_case_insensitive` | API |
 | R-19 | Treat SQL-like search text as plain text | `test_sql_injection_like_search_is_data_not_sql` | API |

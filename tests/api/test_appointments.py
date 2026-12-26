@@ -1,5 +1,8 @@
+from datetime import date, timedelta
+
 import pytest
 
+NEXT_MONTH = (date.today() + timedelta(days=30)).isoformat()
 
 @pytest.fixture
 def patient_id(client):
@@ -8,7 +11,7 @@ def patient_id(client):
 
 @pytest.mark.api
 def test_schedule_appointment(client, patient_id):
-    r = client.post('/api/appointments', json={'patient_id':patient_id,'date':'2027-02-10','department':'Cardiology'})
+    r = client.post('/api/appointments', json={'patient_id':patient_id,'date':NEXT_MONTH,'department':'Cardiology'})
     assert r.status_code == 201
     assert r.json()['status'] == 'scheduled'
     listed = client.get('/api/appointments').json()
@@ -17,7 +20,7 @@ def test_schedule_appointment(client, patient_id):
 
 @pytest.mark.api
 def test_cancel_appointment(client, patient_id):
-    created = client.post('/api/appointments', json={'patient_id':patient_id,'date':'2027-02-10','department':'Radiology'}).json()
+    created = client.post('/api/appointments', json={'patient_id':patient_id,'date':NEXT_MONTH,'department':'Radiology'}).json()
     r = client.patch(f"/api/appointments/{created['id']}/cancel")
     assert r.status_code == 200
     assert r.json()['status'] == 'cancelled'
@@ -25,7 +28,7 @@ def test_cancel_appointment(client, patient_id):
 
 @pytest.mark.api
 def test_appointment_requires_existing_patient(client):
-    r = client.post('/api/appointments', json={'patient_id':999,'date':'2027-02-10','department':'Cardiology'})
+    r = client.post('/api/appointments', json={'patient_id':999,'date':NEXT_MONTH,'department':'Cardiology'})
     assert r.status_code == 404
 
 @pytest.mark.api

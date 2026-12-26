@@ -17,7 +17,6 @@ The application is intentionally not an EHR. It models only a narrow scheduling 
 ## Known gaps
 - No authentication or access control.
 - No real clinical data or Epic integration.
-- Date format validation does not reject all impossible calendar dates.
 - When the API rejects a field's format or length, the page shows `[object Object]` instead of a readable message. `test_too_short_department_shows_readable_error` records this as a known bug.
 - No concurrency or load tests.
 - SQLite is suitable for a local demonstration, not representative of large hospital deployments.
