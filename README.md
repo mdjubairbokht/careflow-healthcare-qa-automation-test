@@ -3,15 +3,11 @@
 
 [![QA Automation](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml/badge.svg)](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml)
 
-CareFlow is a large healthcare scheduling app with a complete automated test suite around it. It shows how I approach QA: test the rules, test what the user sees, and run every check on each change.
+CareFlow is a focused healthcare scheduling app with a complete automated test suite around it. It shows how I approach QA: test the rules, test what the user sees, and run every check on each change.
 
 **Built with:** Python, FastAPI, SQLite, Pytest, Playwright, Docker and GitHub Actions
 
 *All patient data is made up. This is a portfolio project, not a medical system.*
-
-![The CareFlow page refusing a second booking for the same patient, date and department](docs/images/double-booking-rejected.png)
-
-*The app refusing a double booking. Before the fix below, it saved both appointments.*
 
 ## What the app does
 
@@ -31,6 +27,10 @@ CareFlow is a large healthcare scheduling app with a complete automated test sui
 
 ## Bugs found and fixed
 
+![The CareFlow page refusing a second booking for the same patient, date and department](docs/images/double-booking-rejected.png)
+
+*The app refusing a double booking. Before the fix, it saved both appointments.*
+
 | Bug | Why it matters | Fix |
 |---|---|---|
 | The same appointment could be booked twice | Duplicate visits on the schedule | [PR #2](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/pull/2) |
@@ -41,63 +41,56 @@ CareFlow is a large healthcare scheduling app with a complete automated test sui
 
 PR #2 has a full bug report for each booking bug: severity, steps to reproduce, expected and actual results, and cause. Each app bug now has a regression test.
 
-## Where to look first
+## Quick start
 
-1. [Booking rule tests](tests/api/test_booking_rules.py): regression tests grouped by the bug they cover
-2. [Browser error message tests](tests/ui/test_error_messages.py): what a user sees when something goes wrong
-3. [Test plan](docs/TEST_PLAN.md): scope, risks, and entry and exit criteria
-4. [CI runs](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions): results for every change
+You need [Python 3.11 or newer](https://www.python.org/downloads/) and Git.
 
-## Run it yourself
+**Windows (PowerShell)**
 
-You need Python 3.11 or newer.
+```powershell
+git clone https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test.git
+cd careflow-healthcare-qa-automation-test
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m uvicorn app.main:app --reload
+```
+
+**macOS or Linux**
 
 ```bash
 git clone https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test.git
 cd careflow-healthcare-qa-automation-test
-python -m venv .venv
-source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m uvicorn app.main:app --reload
 ```
 
-**Run the tests**
+Then open:
+
+- **The app:** http://127.0.0.1:8000
+- **The API docs:** http://127.0.0.1:8000/docs
+
+Press `Ctrl+C` in the terminal to stop the app.
+
+To use Docker instead, run `docker compose up --build` and open http://localhost:8000.
+
+## Run the tests
+
+Do the Quick start first. On Windows, type `.venv\Scripts\python` in place of `.venv/bin/python`.
 
 ```bash
-python -m pytest tests/api --cov          # API tests and coverage
-python -m playwright install chromium     # needed once, before the browser tests
-python scripts/run_ui_tests.py            # browser tests; starts its own server
+.venv/bin/python -m pytest tests/api                # API tests
+.venv/bin/python -m playwright install chromium     # needed once, before the browser tests
+.venv/bin/python scripts/run_ui_tests.py            # browser tests
 ```
 
-**Open the app**
-
-```bash
-uvicorn app.main:app --reload
-```
-
-The app is at http://127.0.0.1:8000 and its API documentation is at http://127.0.0.1:8000/docs. To use Docker instead, run `docker compose up --build` and open http://localhost:8000.
-
-## Project layout
-
-```text
-app/                  The scheduling app (FastAPI, SQLite, plain HTML and JavaScript)
-tests/api/            API tests
-tests/ui/             Browser tests
-scripts/              Browser test runner
-docs/                 Test plan, traceability, architecture, defect template
-.github/workflows/    CI: linting, API tests, browser tests
-```
-
-See the [development guide](docs/DEVELOPMENT.md) for linting, failure traces and dependency updates, and the [architecture notes](docs/ARCHITECTURE.md) for design and known gaps.
-
-## How it was built
-
-I used Claude, an AI coding assistant, on this project. It wrote the code in pull requests #1 to #5 and helped write this README.
-
-For #6 and #7, Claude suggested the code and test changes step by step. I applied them in VS Code, ran the tests before and after each change, fixed a lint error, and opened and merged both pull requests.
+The [development guide](docs/DEVELOPMENT.md) covers code checks, coverage and the project structure. The [test plan](docs/TEST_PLAN.md) covers scope and risks.
 
 ## Limits
 
-This is a demonstration, not a medical records system. It has no login, access control, encryption or audit log, so never enter real patient information. It is not connected to Epic or any hospital system. Load and security testing are out of scope.
+This is a demo with no login or access control, so never enter real patient information. It is not connected to Epic or any hospital system.
+
+Built with help from Claude, an AI coding assistant.
 
 ## License
 

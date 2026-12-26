@@ -1,6 +1,8 @@
 # Development Guide
 
-Set up the project first by following "Run it yourself" in the [README](../README.md).
+Set up the project first by following "Quick start" in the [README](../README.md).
+
+The commands below assume the virtual environment is active. On macOS or Linux, run `source .venv/bin/activate`. In Windows PowerShell, run `.venv\Scripts\Activate.ps1`.
 
 ## Check the code
 
@@ -36,6 +38,31 @@ uv pip compile requirements.in --universal --python-version 3.11 -o requirements
 
 Add `--upgrade` to move every package to its newest allowed version.
 
+## Use Docker
+
+```bash
+docker compose up --build
+```
+
+Open http://localhost:8000. The `careflow-data` volume keeps the demo database between runs.
+
 ## Reset the demo data
 
 The app saves to `demo.db` in the project folder. Stop the app and delete that file to start again. With Docker, the data is in the `careflow-data` volume, which `docker compose down --volumes` deletes.
+
+## Project structure
+
+```text
+app/main.py                The scheduling app: FastAPI routes and the web page
+tests/api/                 API tests
+tests/ui/                  Browser tests (Playwright)
+scripts/run_ui_tests.py    Starts a test server and runs the browser tests
+requirements.in            Direct dependencies and accepted version ranges
+requirements.txt           Exact pinned versions (generated)
+pyproject.toml             Lint and coverage settings
+pytest.ini                 Pytest settings
+.github/workflows/         CI: linting, API tests and browser tests
+docs/                      Test plan, traceability, architecture, defect template, scenarios
+Dockerfile                 Container build
+docker-compose.yml         Local container setup
+```
