@@ -87,7 +87,9 @@ See the [development guide](docs/DEVELOPMENT.md) for linting, failure traces and
 
 ## How it was built
 
-I used Claude Code, an AI coding assistant, on this project. It wrote the code in pull requests #1 to #5 and helped write this README. I wrote the fixes in #6 and #7 myself, starting from a failing test.
+I used Claude, an AI coding assistant, on this project. It wrote the code in pull requests #1 to #5 and helped write this README.
+
+For #6 and #7, Claude suggested the code and test changes step by step. I applied them in VS Code, ran the tests before and after each change, fixed a lint error, and opened and merged both pull requests.
 
 ## Limits
 
