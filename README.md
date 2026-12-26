@@ -267,9 +267,10 @@ It does not currently implement all controls required for real patient informati
 Only fictional, synthetic data should be used.
 
 
+
 Developer: Jubair Bokht
+
 GitHub: mdjubairbokht
-Repository: CareFlow Healthcare QA Automation
 
 License
 This project is licensed under the MIT License. See LICENSE for details.
