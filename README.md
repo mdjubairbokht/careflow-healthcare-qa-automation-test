@@ -3,15 +3,27 @@
 
 [![QA Automation](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml/badge.svg)](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml)
 
-**A test full-stack QA portfolio project:** FastAPI + SQLite healthcare scheduling app, REST API regression suite with Pytest, Playwright browser E2E tests, Docker, and GitHub Actions. Built to demonstrate software QA engineering skills to recruiters and faculty. **Synthetic data only; not Epic software.**
+CareFlow is a small healthcare scheduling app with a complete automated test suite around it. It shows how I approach QA: test the rules, test what the user sees, and run every check on each change.
 
-## Screens and product behavior
- 
-- Register a fictional patient, search patients, and view patient history via REST API.
-- Schedule, reschedule, and cancel appointments with lifecycle business rules.
-- View live patient and appointment counts in the browser.
-- Explore automatically generated API documentation
-- Review tests for invalid inputs, missing resources, SQL injection-like input, state transitions, and persistence.
+**Built with:** Python, FastAPI, SQLite, Pytest, Playwright, Docker and GitHub Actions
+
+*All patient data is made up. This is a portfolio project, not a medical system.*
+
+## What the app does
+
+- **Patients:** register patients in the browser, and search them or view their history through the API.
+- **Appointments:** book and cancel in the browser, and reschedule through the API.
+- **Booking rules:** past dates, impossible dates and double bookings are refused with a clear message.
+- **Live counts:** patient and appointment totals update on the page.
+- **API docs:** interactive documentation is generated automatically.
+
+## What the tests cover
+
+- **Bad input:** missing, too short, too long or badly formatted values.
+- **Business rules:** double bookings, past dates and appointments that were already cancelled.
+- **Security basics:** input written to look like SQL injection.
+- **Real user journeys:** registering, booking and cancelling in a real browser.
+- **Saved data:** changes are still there after a page reload.
 
 ## Quick start
  
