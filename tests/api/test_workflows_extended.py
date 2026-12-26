@@ -1,6 +1,9 @@
 """Behavior, negative, state-transition and data-integrity tests."""
 from datetime import date, timedelta
 
+NEXT_MONTH = (date.today() + timedelta(days=30)).isoformat()
+LATER = (date.today() + timedelta(days=45)).isoformat()
+
 
 def patient(client, name='Morgan Test'):
     response = client.post('/api/patients', json={'name': name, 'birth_date': '1990-01-01'})
@@ -8,8 +11,8 @@ def patient(client, name='Morgan Test'):
     return response.json()['id']
 
 
-def appointment(client, patient_id):
-    r = client.post('/api/appointments', json={'patient_id': patient_id, 'date': '2027-03-20', 'department': 'Cardiology'})
+def appointment(client, patient_id, day=NEXT_MONTH):
+    r = client.post('/api/appointments', json={'patient_id': patient_id, 'date': day, 'department': 'Cardiology'})
     assert r.status_code == 201
     return r.json()['id']
 
@@ -46,7 +49,7 @@ def test_future_birth_date_is_rejected(client):
 def test_patient_appointment_history(client):
     pid = patient(client)
     appointment(client, pid)
-    appointment(client, pid)
+    appointment(client, pid, LATER)
     assert len(client.get(f'/api/patients/{pid}/appointments').json()) == 2
 
 
@@ -56,16 +59,16 @@ def test_missing_patient_appointment_history_404(client):
 
 def test_reschedule_updates_persisted_appointment(client):
     aid = appointment(client, patient(client))
-    response = client.patch(f'/api/appointments/{aid}/reschedule', params={'new_date': '2027-04-02'})
+    response = client.patch(f'/api/appointments/{aid}/reschedule', params={'new_date': LATER})
     assert response.status_code == 200
     saved = next(a for a in client.get('/api/appointments').json() if a['id'] == aid)
-    assert saved['date'] == '2027-04-02'
+    assert saved['date'] == LATER
 
 
 def test_cancelled_appointment_cannot_be_rescheduled(client):
     aid = appointment(client, patient(client))
     assert client.patch(f'/api/appointments/{aid}/cancel').status_code == 200
-    assert client.patch(f'/api/appointments/{aid}/reschedule', params={'new_date': '2027-04-02'}).status_code == 409
+    assert client.patch(f'/api/appointments/{aid}/reschedule', params={'new_date': LATER}).status_code == 409
 
 
 def test_duplicate_cancellation_returns_conflict(client):
@@ -89,4 +92,4 @@ def test_metrics_follow_lifecycle(client):
 
 def test_blank_department_rejected(client):
     pid = patient(client)
-    assert client.post('/api/appointments', json={'patient_id': pid, 'date': '2027-03-20', 'department': '   '}).status_code == 422
+    assert client.post('/api/appointments', json={'patient_id': pid, 'date': NEXT_MONTH, 'department': '   '}).status_code == 422

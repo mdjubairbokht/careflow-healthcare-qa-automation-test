@@ -14,6 +14,5 @@ The application is intentionally not an EHR. It models only a narrow scheduling 
 ## Known gaps
 - No authentication or access control.
 - No real clinical data or Epic integration.
-- Date format validation does not reject all impossible calendar dates.
 - No concurrency or load tests.
 - SQLite is suitable for a local demonstration, not representative of large hospital deployments.

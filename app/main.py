@@ -23,6 +23,33 @@ class AppointmentIn(BaseModel):
     department: str = Field(min_length=2, max_length=80)
 
 
+def parse_date(value):
+    """Return a real calendar date, or None for impossible ones such as 2023-02-30."""
+    try:
+        return Date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def valid_appointment_date(value):
+    """Return the date as YYYY-MM-DD, or reject it when it is impossible or in the past."""
+    parsed = parse_date(value)
+    if parsed is None:
+        raise HTTPException(status_code=422, detail='Invalid date')
+    if parsed < Date.today():
+        raise HTTPException(status_code=422, detail='Appointment date cannot be in the past')
+    return parsed.isoformat()
+
+
+def reject_double_booking(conn, patient_id, date, department, ignore_id=0):
+    """Raise 409 when the patient already has this appointment. Cancelled ones do not count."""
+    duplicate = conn.execute(
+        '''SELECT id FROM appointments WHERE patient_id=? AND date=? AND department=? COLLATE NOCASE
+           AND status='scheduled' AND id<>?''', (patient_id, date, department, ignore_id)).fetchone()
+    if duplicate:
+        raise HTTPException(status_code=409, detail='This appointment is already booked')
+
+
 def create_app(db_path=None):
     database = str(db_path or os.environ.get('DEMO_DB', DEFAULT_DB))
     app = FastAPI(title='Synthetic Healthcare Scheduling API', version='1.0.0')
@@ -69,7 +96,8 @@ def create_app(db_path=None):
 
     @app.post('/api/patients', status_code=201)
     def create_patient(payload: PatientIn):
-        if not payload.name.strip() or Date.fromisoformat(payload.birth_date) > Date.today():
+        birth_date = parse_date(payload.birth_date)
+        if not payload.name.strip() or birth_date is None or birth_date > Date.today():
             raise HTTPException(status_code=422, detail='Invalid patient name or birth date')
         with connect() as conn:
             cursor = conn.execute('INSERT INTO patients(name, birth_date) VALUES (?, ?)',
@@ -100,13 +128,18 @@ def create_app(db_path=None):
     def create_appointment(payload: AppointmentIn):
         if not payload.department.strip():
             raise HTTPException(status_code=422, detail='Department is required')
+        appointment_date = valid_appointment_date(payload.date)
+        department = payload.department.strip()
         with connect() as conn:
+            # Lock first, so two requests at the same moment cannot both pass the check.
+            conn.execute('BEGIN IMMEDIATE')
             patient = conn.execute('SELECT id FROM patients WHERE id=?', (payload.patient_id,)).fetchone()
             if patient is None:
                 raise HTTPException(status_code=404, detail='Patient not found')
+            reject_double_booking(conn, payload.patient_id, appointment_date, department)
             cursor = conn.execute(
                 'INSERT INTO appointments(patient_id, date, department) VALUES (?, ?, ?)',
-                (payload.patient_id, payload.date, payload.department.strip()))
+                (payload.patient_id, appointment_date, department))
             return {'id': cursor.lastrowid, **payload.model_dump(), 'status': 'scheduled'}
 
     @app.get('/api/appointments')
@@ -116,16 +149,15 @@ def create_app(db_path=None):
 
     @app.patch('/api/appointments/{appointment_id}/reschedule')
     def reschedule_appointment(appointment_id: int, new_date: str):
-        try:
-            Date.fromisoformat(new_date)
-        except ValueError:
-            raise HTTPException(status_code=422, detail='Invalid date')
+        new_date = valid_appointment_date(new_date)
         with connect() as conn:
+            conn.execute('BEGIN IMMEDIATE')
             row = conn.execute('SELECT * FROM appointments WHERE id=?', (appointment_id,)).fetchone()
             if row is None:
                 raise HTTPException(status_code=404, detail='Appointment not found')
             if row['status'] == 'cancelled':
                 raise HTTPException(status_code=409, detail='Cannot reschedule cancelled appointment')
+            reject_double_booking(conn, row['patient_id'], new_date, row['department'], ignore_id=appointment_id)
             conn.execute('UPDATE appointments SET date=? WHERE id=?', (new_date, appointment_id))
             return {'id': appointment_id, 'date': new_date, 'status': 'scheduled'}
 
@@ -152,12 +184,14 @@ def create_app(db_path=None):
 <button type="submit">Register patient</button></form></section>
 <section class="panel"><h2>Schedule appointment</h2><form id="appointment-form">
 <label for="patient">Patient</label><select id="patient" required></select>
-<label for="date">Appointment date</label><input id="date" type="date" required value="2027-01-15">
+<label for="date">Appointment date</label><input id="date" type="date" required>
 <label for="department">Department</label><input id="department" required value="Cardiology">
 <button type="submit">Schedule appointment</button></form></section></main>
 <section class="panel" style="margin-top:18px"><h2>Appointments</h2><p id="metrics" aria-label="Operational metrics"></p><table><thead><tr><th>ID</th><th>Patient ID</th><th>Date</th><th>Department</th><th>Status</th><th>Action</th></tr></thead><tbody id="appointments"></tbody></table></section>
 <script>
 const msg=document.querySelector('#message');
+const nextWeek=new Date();nextWeek.setDate(nextWeek.getDate()+7);
+document.querySelector('#date').value=[nextWeek.getFullYear(),String(nextWeek.getMonth()+1).padStart(2,'0'),String(nextWeek.getDate()).padStart(2,'0')].join('-');
 async function request(path,options={}){const r=await fetch(path,{headers:{'Content-Type':'application/json'},...options});const data=await r.json();if(!r.ok)throw Error(data.detail||'Request failed');return data}
 async function refresh(){const patients=await request('/api/patients');document.querySelector('#patient').innerHTML=patients.map(p=>`<option value="${p.id}">${p.id}: ${escapeHtml(p.name)}</option>`).join('');const a=await request('/api/appointments');document.querySelector('#appointments').innerHTML=a.map(x=>`<tr><td>${x.id}</td><td>${x.patient_id}</td><td>${x.date}</td><td>${escapeHtml(x.department)}</td><td>${x.status}</td><td>${x.status==='scheduled'?`<button type="button" data-cancel="${x.id}" aria-label="Cancel appointment ${x.id}">Cancel</button>`:'—'}</td></tr>`).join('');const m=await request('/api/metrics');document.querySelector('#metrics').textContent=`Patients: ${m.patients} · Scheduled: ${m.scheduled} · Cancelled: ${m.cancelled}`}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
