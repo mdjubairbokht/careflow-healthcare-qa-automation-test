@@ -14,3 +14,7 @@
 | R-10 | Reject invalid appointment date format | `test_invalid_appointment_date_rejected` | API |
 | R-11 | Register patient through UI | `test_register_patient_in_browser` | UI |
 | R-12 | Schedule appointment through UI | `test_schedule_appointment_in_browser` | UI |
+| R-13 | Reject impossible birth dates | `test_impossible_birth_date_is_rejected` | API |
+| R-14 | Reject impossible appointment dates | `test_impossible_appointment_date_is_rejected` | API |
+| R-15 | Reject appointments in the past | `test_past_appointment_is_rejected`, `test_appointment_cannot_be_moved_into_the_past` | API |
+| R-16 | Reject booking the same appointment twice | `test_duplicate_appointment_is_rejected`, `test_appointment_cannot_be_moved_onto_a_duplicate` | API |
