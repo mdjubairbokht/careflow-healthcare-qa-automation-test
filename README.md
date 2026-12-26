@@ -35,6 +35,25 @@ python -m pytest tests/api -v
 
 Each test runs against a separate temporary SQLite database. No external API credentials or live patient records are required.
 
+## Run code checks and coverage
+
+```bash
+ruff check .
+python -m pytest tests/api --cov
+```
+
+The first command checks the code for common mistakes; `ruff check --fix .` repairs the simple ones. The second fails if the API tests cover less than 95% of the application code. CI runs both.
+
+## Change a dependency
+
+Exact versions are pinned in `requirements.txt`, which is generated. Edit `requirements.in`, then regenerate it with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv pip compile requirements.in --universal --python-version 3.11 -o requirements.txt
+```
+
+Add `--upgrade` to move every package to its newest allowed version.
+
 ## Run browser end-to-end tests
 
 ```bash
@@ -60,7 +79,10 @@ app/__init__.py             Package initializer
 tests/api/                 HTTP integration, negative, workflow and contract tests
 tests/ui/                  Browser E2E tests (Playwright)
 scripts/run_ui_tests.py    Browser test runner
-.github/workflows/         CI for API and browser automation
+requirements.in            Direct dependencies and accepted version ranges
+requirements.txt           Exact pinned versions (generated)
+pyproject.toml             Lint and coverage settings
+.github/workflows/         CI for linting, API and browser automation
 docs/                      Architecture, test plan, traceability, defects, scenarios
 Dockerfile                 Container build
 docker-compose.yml         Local container deployment

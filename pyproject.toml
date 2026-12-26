@@ -1,0 +1,16 @@
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+# E/W: style errors, F: likely bugs such as unused names, I: import order, B: common pitfalls
+select = ["E", "F", "W", "I", "B"]
+# The page's HTML, CSS and JavaScript sit inside app/main.py as very long lines.
+ignore = ["E501"]
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true

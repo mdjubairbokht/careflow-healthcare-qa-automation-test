@@ -4,9 +4,10 @@ All patient records are synthetic. This is not Epic software or a clinical syste
 """
 import os
 import sqlite3
-from datetime import date as Date
 from contextlib import contextmanager
+from datetime import date as Date
 from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
