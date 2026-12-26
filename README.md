@@ -115,7 +115,9 @@ careflow-healthcare-qa-automation-test/
 
 ## Scope and limitations
 
-This is a self-contained **demonstration application**, not a production EHR. It does not implement authentication, RBAC, encryption, audit logging, HIPAA compliance, or real FHIR interfaces. Do not use for actual patient information. Production systems require all those controls and professional security review.
+CareFlow is a self-contained scheduling application built for demonstration. It uses made-up patient records only, so anyone can run and test it safely.
+
+**What a production version would add:** user logins and roles, encryption, audit logs, connections to other health systems through FHIR, and a security review to meet HIPAA requirements.
 
 ## Evidence for reviewers
 
