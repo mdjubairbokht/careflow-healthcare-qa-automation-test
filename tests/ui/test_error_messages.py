@@ -78,7 +78,6 @@ def test_missing_patient_name_is_stopped_by_the_browser(page):
 
 
 @pytest.mark.ui
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason='Known bug: the page shows "[object Object]" when the API rejects a field')
 def test_too_short_department_shows_readable_error(page):
     patient_id = create_patient(page, 'Short Department Sample')
     open_app(page)
