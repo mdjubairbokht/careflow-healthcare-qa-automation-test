@@ -1,126 +1,435 @@
-# CareFlow QA | Healthcare Scheduling Test Automation
+# CareFlow Healthcare | QA Automation Engineering
 
+<p align="center"><strong>Healthcare Scheduling Application &amp; End-to-End Test Automation</strong></p>
 
-[![QA Automation](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml/badge.svg)](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml)
+<p align="center">
+  <a href="https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml"><img src="https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions/workflows/qa-tests.yml/badge.svg?branch=main" alt="QA Automation CI"></a>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&amp;logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Pytest-Testing-0A9EDC?logo=pytest" alt="Pytest">
+  <img src="https://img.shields.io/badge/Playwright-Browser%20Automation-2EAD33" alt="Playwright">
+  <img src="https://img.shields.io/badge/SQLite-Database-003B57?logo=sqlite" alt="SQLite">
+  <img src="https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker" alt="Docker">
+  <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License">
+</p>
 
-CareFlow is a focused healthcare scheduling app with a complete automated test suite around it. It shows how I approach QA: test the rules, test what the user sees, and run every check on each change.
+---
 
-**Built with:** VS Code, Python, FastAPI, SQL, SQLite, Pytest, Playwright, Docker, CI/CD and GitHub Actions
+**CareFlow** is an independent healthcare scheduling application and QA automation portfolio project demonstrating practical Software Quality Assurance and Test Automation Engineering.
 
-*All patient data is made up. This is a portfolio project, not a medical system.*
+Built with Python, FastAPI, SQLite, Pytest, and Playwright, the project demonstrates how to validate REST APIs, healthcare scheduling business rules, browser-based workflows, and application data persistence.
 
-## What the app does
+My quality engineering approach focuses on three principles:
 
-- **Patients:** register patients in the browser, and search them or view their history through the API.
-- **Appointments:** book and cancel in the browser, and reschedule through the API.
-- **Booking rules:** past dates, impossible dates and double bookings are refused with a clear message.
-- **Live counts:** patient and appointment totals update on the page.
-- **API docs:** interactive documentation is generated automatically.
+- **Validate the rules:** Verify business logic, input constraints, and application behavior.
+- **Test the experience:** Ensure real user workflows work correctly through the browser.
+- **Automate quality:** Execute repeatable regression checks through CI/CD.
 
-## What the tests cover
+> **Responsible use:** This project uses fictional patient data only. It is not Epic software, a production EHR, or a HIPAA-compliant medical system.
 
-- **Bad input:** missing, too short, too long or badly formatted values.
-- **Business rules:** double bookings, past dates and appointments that were already cancelled.
-- **Security basics:** input written to look like SQL injection.
-- **Real user journeys:** registering, booking and cancelling in a real browser.
-- **Saved data:** changes are still there after a page reload.
+---
 
-## Bugs found and fixed
+## 01. Project Overview
 
-![The CareFlow page refusing a second booking for the same patient, date and department](docs/images/double-booking-rejected.png)
+CareFlow simulates common healthcare scheduling workflows and provides an environment for testing application functionality from both API and browser perspectives.
 
-*The app refusing a double booking. Before the fix, it saved both appointments.*
+### Application Features
 
-| Bug | Why it matters | Fix |
-|---|---|---|
-| The same appointment could be booked twice | Duplicate visits on the schedule | [PR #2](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/pull/2) |
-| Appointments could be booked in the past, or on dates that don't exist, such as February 30 | Visits that can never happen | [PR #2](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/pull/2) |
-| An impossible birth date crashed the request with a server error | The user gets no explanation | [PR #2](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/pull/2) |
-| Rejected fields showed `[object Object]` instead of a message | The user can't tell what to correct | [PR #6](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/pull/6), [PR #7](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/pull/7) |
-| Browser tests failed even when the app worked | A test suite that fails for the wrong reason can't be trusted | [PR #3](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/pull/3) |
+| Module                 | Functionality                                                 |
+| ---------------------- | ------------------------------------------------------------- |
+| Patient Management     | Register fictional patients and retrieve patient information  |
+| Patient Search         | Search patient records through API endpoints                  |
+| Patient History        | Retrieve patient history through the API                      |
+| Appointment Management | Schedule, reschedule, and cancel appointments                 |
+| Scheduling Rules       | Validate dates, conflicts, and appointment lifecycle behavior |
+| Dashboard              | Display patient and appointment counts                        |
+| API Documentation      | Interactive Swagger/OpenAPI documentation                     |
 
-PR #2 has a full bug report for each booking bug: severity, steps to reproduce, expected and actual results, and cause. Each app bug now has a regression test.
+### Technology Stack
 
-## Quick start
+| Layer                | Technology             |
+| -------------------- | ---------------------- |
+| Programming Language | Python                 |
+| Backend Framework    | FastAPI                |
+| Database             | SQLite                 |
+| API Automation       | Pytest                 |
+| Browser Automation   | Playwright             |
+| Test Execution       | Pytest                 |
+| CI/CD                | GitHub Actions         |
+| Containerization     | Docker, Docker Compose |
+| API Documentation    | Swagger / OpenAPI      |
+| Version Control      | Git, GitHub            |
 
-You need [Python 3.11 or newer](https://www.python.org/downloads/) and Git.
+---
 
-**Windows (PowerShell)**
+## 02. System Architecture
 
-```powershell
-git clone https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test.git
-cd careflow-healthcare-qa-automation-test
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m uvicorn app.main:app --reload
+The project separates application functionality from automated quality validation.
+
+```mermaid
+flowchart TB
+    U["User / Browser"]
+    APP["CareFlow Web Application"]
+    API["FastAPI Application"]
+    DB[("SQLite Database")]
+
+    U --> APP
+    APP --> API
+    API --> DB
+
+    subgraph QA["QA Automation Framework"]
+        API_TEST["API Automation<br/>Pytest"]
+        UI_TEST["Browser E2E<br/>Playwright"]
+        DATA_TEST["Data & Workflow Validation"]
+    end
+
+    API_TEST --> API
+    UI_TEST --> APP
+    DATA_TEST --> API
+
+    subgraph CICD["Continuous Integration"]
+        GH["GitHub Actions"]
+        RESULTS["Test Execution Results"]
+    end
+
+    GH --> QA
+    QA --> RESULTS
 ```
 
-**macOS or Linux**
+### Architecture Components
 
-```bash
-git clone https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test.git
-cd careflow-healthcare-qa-automation-test
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m uvicorn app.main:app --reload
-```
+- **Application Under Test:** FastAPI provides the healthcare scheduling application and REST API.
+- **Database Layer:** SQLite stores application data.
+- **API Automation:** Pytest validates endpoints, request handling, responses, and business rules.
+- **Browser Automation:** Playwright exercises user-facing workflows.
+- **CI/CD:** GitHub Actions automates configured quality checks and test execution.
 
-Then open:
+---
 
-- **The app:** http://127.0.0.1:8000
-- **The API docs:** http://127.0.0.1:8000/docs
+## 03. QA Automation Strategy
 
-Press `Ctrl+C` in the terminal to stop the app.
+The testing framework focuses on functional correctness, negative scenarios, and business rule validation.
 
-To use Docker instead, run `docker compose up --build` and open http://localhost:8000.
+### API Testing
 
-## Run the tests
+| Test Category            | Validation                                             |
+| ------------------------ | ------------------------------------------------------ |
+| Patient Registration     | Required fields, valid requests, and response behavior |
+| Patient Retrieval        | Existing and missing patient records                   |
+| Patient Search           | Search functionality and input handling                |
+| Appointment Scheduling   | Successful appointment creation                        |
+| Appointment Rescheduling | Appointment update behavior                            |
+| Appointment Cancellation | Cancellation and lifecycle rules                       |
+| Negative Testing         | Missing, malformed, and invalid input                  |
+| Persistence Testing      | Stored application data behavior                       |
 
-Do the Quick start first. On Windows, type `.venv\Scripts\python` in place of `.venv/bin/python`.
+### Browser End-to-End Testing
 
-```bash
-.venv/bin/python -m pytest tests/api                # API tests
-.venv/bin/python -m playwright install chromium     # needed once, before the browser tests
-.venv/bin/python scripts/run_ui_tests.py            # browser tests
-```
+Playwright automates user-facing application workflows.
 
-The [development guide](docs/DEVELOPMENT.md) covers code checks, coverage and dependency updates. The [test plan](docs/TEST_PLAN.md) covers scope and risks.
+Example scenarios:
 
-## Project structure
+- Register a fictional patient through the browser.
+- Verify patient registration feedback.
+- Schedule an appointment.
+- Validate appointment confirmation.
+- Verify updated application information.
+- Check saved data after a page reload.
+
+### Business Rule Testing
+
+The framework includes scenarios designed to validate:
+
+- Appointment dates in the past.
+- Invalid or impossible dates.
+- Conflicting appointment bookings.
+- Invalid appointment state transitions.
+- Attempts to interact with missing resources.
+
+### Security-Oriented Testing
+
+SQL-injection-style input is included in test scenarios to evaluate how the application handles potentially malicious input.
+
+These tests demonstrate basic defensive input testing and do not constitute a complete security assessment.
+
+---
+
+## 04. Example Test Scenarios
+
+| ID         | Scenario                             | Expected Behavior                  |
+| ---------- | ------------------------------------ | ---------------------------------- |
+| CF-API-001 | Register a valid patient             | Patient registration succeeds      |
+| CF-API-002 | Submit missing required fields       | Request is rejected                |
+| CF-API-003 | Retrieve an unknown patient          | Appropriate not-found response     |
+| CF-API-004 | Schedule a valid appointment         | Appointment is created             |
+| CF-API-005 | Schedule an appointment in the past  | Request is rejected                |
+| CF-API-006 | Attempt a conflicting booking        | Conflict is rejected               |
+| CF-API-007 | Cancel an appointment                | Appointment is cancelled           |
+| CF-UI-001  | Register patient through browser     | Success feedback is displayed      |
+| CF-UI-002  | Schedule appointment through browser | Appointment workflow succeeds      |
+| CF-DB-001  | Verify saved application data        | Data remains available as expected |
+
+These are examples. The [traceability matrix](docs/TRACEABILITY.md) matches every requirement to its automated tests.
+
+---
+
+## 05. Repository Structure
 
 ```text
 careflow-healthcare-qa-automation-test/
+│
+├── .github/
+│   └── workflows/
+│       └── qa-tests.yml
+│
 ├── app/
-│   └── main.py              The web app: pages, API and booking rules
+│   ├── __init__.py
+│   └── main.py
+│
 ├── tests/
-│   ├── api/                 Tests for the API and booking rules
-│   └── ui/                  Tests that use the app in a real browser
+│   ├── api/
+│   │   ├── test_patients.py
+│   │   ├── test_appointments.py
+│   │   ├── test_booking_rules.py
+│   │   └── test_workflows_extended.py
+│   │
+│   ├── ui/
+│   │   ├── conftest.py
+│   │   ├── helpers.py
+│   │   ├── test_cancellation.py
+│   │   ├── test_error_messages.py
+│   │   ├── test_failure_evidence.py
+│   │   └── test_workflows.py
+│   │
+│   └── conftest.py
+│
 ├── scripts/
-│   └── run_ui_tests.py      Starts the app and runs the browser tests
-├── docs/                    Test plan, defects, scenarios and architecture
-├── .github/workflows/       Runs every check automatically on GitHub
-├── pyproject.toml           Code check and coverage settings
-├── requirements.txt         Exact package versions to install
-├── requirements.in          Package list that requirements.txt is built from
-├── Dockerfile               Builds the app as a container
-└── docker-compose.yml       Starts the container with one command
+│   └── run_ui_tests.py
+│
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── DEVELOPMENT.md
+│   ├── TEST_PLAN.md
+│   ├── TRACEABILITY.md
+│   ├── REAL_WORLD_SCENARIOS.md
+│   └── DEFECT_TEMPLATE.md
+│
+├── Dockerfile
+├── docker-compose.yml
+├── pyproject.toml
+├── pytest.ini
+├── requirements.in
+├── requirements.txt
+├── LICENSE
+└── README.md
 ```
 
-## Engineering practices
+---
 
-- **SQL test data:** every API test runs on its own SQLite database, so tests never share data or affect each other.
-- **CI with GitHub Actions:** linting, API tests and browser tests run on every push and pull request.
-- **Accessible, clear forms:** every field has a label that screen readers can use, and errors explain what to fix.
-- **95% coverage minimum:** the build fails if API test coverage drops below it.
+## 06. Getting Started
 
-## Scope and limitations
+### Prerequisites
 
-CareFlow is a self-contained scheduling application built for demonstration. It uses made-up patient records only, so anyone can run and test it safely.
+- Python 3.11 or newer
+- Git
+- pip
 
-**What a production version would add:** user logins and roles, encryption, audit logs, connections to other health systems through FHIR, and a security review to meet HIPAA requirements.
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test.git
+
+cd careflow-healthcare-qa-automation-test
+```
+
+### Step 2: Create a virtual environment
+
+**Windows PowerShell**
+
+```powershell
+python -m venv .venv
+
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
+
+```bash
+python -m venv .venv
+
+source .venv/bin/activate
+```
+
+### Step 3: Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+
+pip install -r requirements.txt
+```
+
+---
+
+## 07. Run the Application
+
+Start the FastAPI development server:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Open the following URLs:
+
+| Resource                 | URL                                                        |
+| ------------------------ | ---------------------------------------------------------- |
+| CareFlow Web Application | [http://127.0.0.1:8000](http://127.0.0.1:8000)             |
+| Swagger / OpenAPI        | [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)   |
+| ReDoc                    | [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc) |
+
+---
+
+## 08. Execute Automated Tests
+
+### Run API Regression Tests
+
+```bash
+python -m pytest tests/api -v
+```
+
+### Run Browser End-to-End Tests
+
+Install the Playwright Chromium browser:
+
+```bash
+python -m playwright install chromium
+```
+
+Execute the browser test runner:
+
+```bash
+python scripts/run_ui_tests.py
+```
+
+### Run Code Quality and Coverage Checks
+
+```bash
+ruff check .
+
+python -m pytest tests/api --cov
+```
+
+The build fails if API tests cover less than 95% of the application code.
+
+---
+
+## 09. Continuous Integration | GitHub Actions
+
+The project includes a GitHub Actions workflow:
+
+`.github/workflows/qa-tests.yml`
+
+It runs linting, API tests and browser tests on every push and pull request. When a browser test fails, it saves a screenshot and a Playwright trace.
+
+**Review execution history and results:**
+
+[View CareFlow GitHub Actions](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test/actions)
+
+The workflow badge at the top of this README links directly to the CI workflow.
+
+---
+
+## 10. Docker Execution
+
+Build and start the application:
+
+```bash
+docker compose up --build
+```
+
+Access the application:
+
+[http://localhost:8000](http://localhost:8000)
+
+Stop the containers:
+
+```bash
+docker compose down
+```
+
+The Docker Compose configuration uses a named volume for demo database persistence.
+
+---
+
+## 11. QA Documentation
+
+The `docs/` directory contains supporting quality engineering documentation.
+
+| Document                  | Purpose                                 |
+| ------------------------- | --------------------------------------- |
+| `TEST_PLAN.md`            | Testing scope, objectives, and approach |
+| `TRACEABILITY.md`         | Requirement-to-test mapping             |
+| `REAL_WORLD_SCENARIOS.md` | Healthcare scheduling scenarios         |
+| `DEFECT_TEMPLATE.md`      | Structured defect reporting             |
+| `ARCHITECTURE.md`         | Application architecture documentation  |
+| `DEVELOPMENT.md`          | Failure traces and dependency updates   |
+
+---
+
+## 12. Engineering Roadmap
+
+Planned improvements to make the framework more maintainable and comprehensive:
+
+- [ ] Implement a reusable API automation client.
+- [ ] Introduce Playwright Page Object Model.
+- [ ] Expand boundary-value and negative testing.
+- [ ] Add database integrity and transaction validation.
+- [ ] Expand browser coverage.
+- [ ] Introduce accessibility testing.
+- [ ] Improve CI reporting and diagnostics.
+
+---
+
+## 13. Limitations and Responsible Use
+
+CareFlow is a demonstration application designed for learning and portfolio purposes.
+
+It does not implement all security and privacy controls required for a production healthcare system, including:
+
+- Production authentication and authorization.
+- Role-based access control.
+- Comprehensive data encryption.
+- Audit logging.
+- HIPAA compliance.
+- Real FHIR integrations.
+- Production EHR interoperability.
+
+Only fictional, synthetic data should be used.
+
+A production healthcare system requires professional security, privacy, compliance, and clinical workflow validation.
+
+---
+
+## 14. About This Project
+
+CareFlow Healthcare QA Automation is an independent portfolio project demonstrating practical software quality engineering.
+
+It highlights my approach to:
+
+- REST API test automation.
+- Browser-based end-to-end testing.
+- Functional and negative testing.
+- Business rule validation.
+- Test planning and traceability.
+- CI/CD automation.
+
+**Developer:** Jubair Bokht
+
+**GitHub:** [github.com/mdjubairbokht](https://github.com/mdjubairbokht)
+
+**Repository:** [CareFlow Healthcare QA Automation](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test)
+
+---
 
 ## License
 
-[MIT](LICENSE)
-
-Built with help from Claude, an AI coding assistant.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.

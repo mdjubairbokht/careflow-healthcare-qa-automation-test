@@ -1,6 +1,6 @@
 # Development Guide
 
-Set up the project first by following "Quick start" in the [README](../README.md).
+Set up the project first by following "Getting Started" in the [README](../README.md).
 
 The commands below assume the virtual environment is active. On macOS or Linux, run `source .venv/bin/activate`. In Windows PowerShell, run `.venv\Scripts\Activate.ps1`.
 
