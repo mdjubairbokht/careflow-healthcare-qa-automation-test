@@ -6,6 +6,7 @@ A plain assert looks only once and can run before the page has changed.
 """
 import os
 import re
+
 import pytest
 from playwright.sync_api import expect
 
