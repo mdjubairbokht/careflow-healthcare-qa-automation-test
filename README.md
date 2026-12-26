@@ -106,6 +106,12 @@ careflow-healthcare-qa-automation-test/
 └── docker-compose.yml       Starts the container with one command
 ```
 
+## Scope and limitations
+
+CareFlow is a self-contained scheduling application built for demonstration. It uses made-up patient records only, so anyone can run and test it safely.
+
+**What a production version would add:** user logins and roles, encryption, audit logs, connections to other health systems through FHIR, and a security review to meet HIPAA requirements.
+
 ## License
 
 [MIT](LICENSE)
