@@ -84,14 +84,30 @@ Do the Quick start first. On Windows, type `.venv\Scripts\python` in place of `.
 .venv/bin/python scripts/run_ui_tests.py            # browser tests
 ```
 
-The [development guide](docs/DEVELOPMENT.md) covers code checks, coverage and the project structure. The [test plan](docs/TEST_PLAN.md) covers scope and risks.
+The [development guide](docs/DEVELOPMENT.md) covers code checks, coverage and dependency updates. The [test plan](docs/TEST_PLAN.md) covers scope and risks.
 
-## Limits
+## Project structure
 
-This is a demo with no login or access control, so never enter real patient information. It is not connected to Epic or any hospital system.
-
-Built with help from Claude, an AI coding assistant.
+```text
+careflow-healthcare-qa-automation-test/
+├── app/
+│   └── main.py              The web app: pages, API and booking rules
+├── tests/
+│   ├── api/                 Tests for the API and booking rules
+│   └── ui/                  Tests that use the app in a real browser
+├── scripts/
+│   └── run_ui_tests.py      Starts the app and runs the browser tests
+├── docs/                    Test plan, defects, scenarios and architecture
+├── .github/workflows/       Runs every check automatically on GitHub
+├── pyproject.toml           Code check and coverage settings
+├── requirements.txt         Exact package versions to install
+├── requirements.in          Package list that requirements.txt is built from
+├── Dockerfile               Builds the app as a container
+└── docker-compose.yml       Starts the container with one command
+```
 
 ## License
 
 [MIT](LICENSE)
+
+Built with help from Claude, an AI coding assistant.
