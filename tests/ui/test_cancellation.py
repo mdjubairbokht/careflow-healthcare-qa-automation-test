@@ -1,8 +1,14 @@
 """Cancelling an appointment in the browser."""
 import pytest
+from helpers import (
+    BASE_URL,
+    appointment_row,
+    cancel_button,
+    create_appointment,
+    create_patient,
+    open_app,
+)
 from playwright.sync_api import expect
-
-from helpers import BASE_URL, appointment_row, cancel_button, create_appointment, create_patient, open_app
 
 
 @pytest.mark.ui

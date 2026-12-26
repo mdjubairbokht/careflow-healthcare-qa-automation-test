@@ -2,10 +2,16 @@
 from datetime import date, timedelta
 
 import pytest
-from playwright.sync_api import expect
-
 from helpers import (
-    BASE_URL, appointment_row, cancel_button, create_appointment, create_patient, future_date, open_app)
+    BASE_URL,
+    appointment_row,
+    cancel_button,
+    create_appointment,
+    create_patient,
+    future_date,
+    open_app,
+)
+from playwright.sync_api import expect
 
 
 @pytest.mark.ui
