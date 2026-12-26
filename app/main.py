@@ -194,8 +194,16 @@ const msg=document.querySelector('#message');
 const nextWeek=new Date();nextWeek.setDate(nextWeek.getDate()+7);
 document.querySelector('#date').value=[nextWeek.getFullYear(),String(nextWeek.getMonth()+1).padStart(2,'0'),String(nextWeek.getDate()).padStart(2,'0')].join('-');
 
+function fieldError(e){
+  const name=String(e.loc.at(-1)).replace('_',' ');
+  const label=name.charAt(0).toUpperCase()+name.slice(1);
+  if(e.type==='string_too_short') return `${label} must be at least ${e.ctx.min_length} characters`;
+  if(e.type==='string_too_long') return `${label} must be at most ${e.ctx.max_length} characters`;
+  return `${label}: ${e.msg}`;
+}
+
 function errorText(detail){
-  if(Array.isArray(detail)) return detail.map(e=>`${e.loc.at(-1)}: ${e.msg}`).join(', ');
+  if(Array.isArray(detail)) return detail.map(fieldError).join(', ');
   return detail||'Request failed';
 }
 

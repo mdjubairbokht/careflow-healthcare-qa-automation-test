@@ -89,3 +89,5 @@ def test_too_short_department_shows_readable_error(page):
     status = page.get_by_role('status')
     expect(status).not_to_be_empty()
     expect(status).not_to_contain_text('[object Object]', timeout=1000)
+    expect(status).to_have_text('Department must be at least 2 characters')
+
