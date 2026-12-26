@@ -5,7 +5,7 @@
 
 CareFlow is a large healthcare scheduling app with a complete automated test suite around it. It shows how I approach QA: test the rules, test what the user sees, and run every check on each change.
 
-**Built with:** Python, FastAPI, SQLite, Pytest, Playwright, Docker and GitHub Actions
+**Built with:** VC Code, Python, FastAPI, SQL, SQLite, Pytest, Playwright, Docker CI/CD and GitHub Actions
 
 *All patient data is made up. This is a portfolio project, not a medical system.*
 
