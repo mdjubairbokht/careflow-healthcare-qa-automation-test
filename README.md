@@ -252,7 +252,7 @@ Open the following URLs:
 | ReDoc | http://127.0.0.1:8000/redoc |
 
 ---
-Limitations and Responsible Use
+**Limitations and Responsible Use**
 CareFlow is a demonstration application, not a production healthcare system.
 
 It does not currently implement all controls required for real patient information, including:
@@ -265,10 +265,9 @@ It does not currently implement all controls required for real patient informati
 - Production EHR interoperability.
 Only fictional, synthetic data should be used.
 
-Developer: Md Jubair Bokht
 
+Developer: Jubair Bokht
 GitHub: mdjubairbokht
-
 Repository: CareFlow Healthcare QA Automation
 
 License
