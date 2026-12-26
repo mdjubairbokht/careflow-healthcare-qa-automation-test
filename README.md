@@ -84,20 +84,24 @@ docker compose up --build
 Open http://localhost:8000. Named volume `careflow-data` persists the demo database.
 
 ## Project structure
+## Project structure
 
 ```text
-app/main.py                 FastAPI application + responsive browser UI
-app/__init__.py             Package initializer
-tests/api/                 HTTP integration, negative, workflow and contract tests
-tests/ui/                  Browser E2E tests (Playwright)
-scripts/run_ui_tests.py    Browser test runner
-requirements.in            Direct dependencies and accepted version ranges
-requirements.txt           Exact pinned versions (generated)
-pyproject.toml             Lint and coverage settings
-.github/workflows/         CI for linting, API and browser automation
-docs/                      Architecture, test plan, traceability, defects, scenarios
-Dockerfile                 Container build
-docker-compose.yml         Local container deployment
+careflow-healthcare-qa-automation-test/
+├── app/
+│   └── main.py              The web app: pages, API and booking rules
+├── tests/
+│   ├── api/                 Tests for the API and booking rules
+│   └── ui/                  Tests that use the app in a real browser
+├── scripts/
+│   └── run_ui_tests.py      Starts the app and runs the browser tests
+├── docs/                    Test plan, defects, scenarios and architecture
+├── .github/workflows/       Runs every check automatically on GitHub
+├── pyproject.toml           Code check and coverage settings
+├── requirements.txt         Exact package versions to install
+├── requirements.in          Package list that requirements.txt is built from
+├── Dockerfile               Builds the app as a container
+└── docker-compose.yml       Starts the container with one command
 ```
 
 ## Engineering practices
