@@ -106,12 +106,12 @@ careflow-healthcare-qa-automation-test/
 
 ## Engineering practices
 
-- Test isolation with disposable SQLite databases
+- **SQL test data:** every API test runs on its own SQLite database, so tests never share data or affect each other.
 - Automated positive/negative API cases and state transitions
 - Parameterized HTTP input and schema contracts
 - Browser automation covering real UI-to-API workflows
 - **CI with GitHub Actions:** linting, API tests and browser tests run on every push and pull request.
-- Accessible form labels and user-facing feedback
+- **Accessible, clear forms:** every field has a label that screen readers can use, and errors explain what to fix.
 - **95% coverage minimum:** the build fails if API test coverage drops below it.
 
 ## Scope and limitations
