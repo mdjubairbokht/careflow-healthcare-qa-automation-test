@@ -106,6 +106,12 @@ careflow-healthcare-qa-automation-test/
 └── docker-compose.yml       Starts the container with one command
 ```
 
+## Engineering practices
+
+- Test isolation with disposable SQLite databases
+- **CI with GitHub Actions:** linting, API tests and browser tests run on every push and pull request.
+- **95% coverage minimum:** the build fails if API test coverage drops below it.
+
 ## Scope and limitations
 
 CareFlow is a self-contained scheduling application built for demonstration. It uses made-up patient records only, so anyone can run and test it safely.
