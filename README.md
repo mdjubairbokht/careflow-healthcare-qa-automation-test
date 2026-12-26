@@ -252,8 +252,9 @@ Open the following URLs:
 | ReDoc | http://127.0.0.1:8000/redoc |
 
 ---
-**Limitations and Responsible Use**
-CareFlow is a demonstration application, not a production healthcare system.
+**Scope and limitations**
+
+CareFlow is a demonstration application
 
 It does not currently implement all controls required for real patient information, including:
 - Production authentication and authorization.
