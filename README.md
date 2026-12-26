@@ -295,9 +295,9 @@ The build fails if API tests cover less than 95% of the application code.
 
 ---
 
-## Limitations and Responsible Use
+## Scope and Limitations
 
-CareFlow is a demonstration application, not a production healthcare system.
+CareFlow is a demonstration application.
 
 It does not currently implement all controls required for real patient information, including:
 
@@ -313,11 +313,9 @@ Only fictional, synthetic data should be used.
 
 ---
 
-**Developer:** Md Jubair Bokht
+**Developer:** Jubair Bokht
 
 **GitHub:** [mdjubairbokht](https://github.com/mdjubairbokht)
-
-**Repository:** [CareFlow Healthcare QA Automation](https://github.com/mdjubairbokht/careflow-healthcare-qa-automation-test)
 
 ## License
 
