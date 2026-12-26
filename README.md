@@ -84,7 +84,6 @@ docker compose up --build
 Open http://localhost:8000. Named volume `careflow-data` persists the demo database.
 
 ## Project structure
-## Project structure
 
 ```text
 careflow-healthcare-qa-automation-test/
