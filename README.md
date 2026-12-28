@@ -27,7 +27,7 @@ Built with Python, FastAPI, SQLite, Pytest, and Playwright, it demonstrates how 
 The goal is to demonstrate a practical quality engineering approach:
 
 - Validate application functionality and business rules.
-- Test positive, negative, and boundary scenarios.
+- Test positive, negative, E2E, and boundary scenarios.
 - Automate real user workflows.
 - Execute repeatable regression tests through CI/CD.
 
