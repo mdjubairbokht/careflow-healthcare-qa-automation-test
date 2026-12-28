@@ -144,7 +144,7 @@ The test framework focuses on functional validation, negative testing, and appli
 | CF-UI-001 | Register patient through browser | Success feedback appears |
 | CF-UI-002 | Schedule appointment through browser | Workflow completes successfully |
 
-These are representative scenarios. Their implementation and execution status should be verified against the actual test suite.
+These are examples. The [traceability matrix](docs/TRACEABILITY.md) matches every requirement to its automated tests.
 
 ---
 
@@ -165,10 +165,15 @@ careflow-healthcare-qa-automation-test/
 │   ├── api/
 │   │   ├── test_patients.py
 │   │   ├── test_appointments.py
+│   │   ├── test_booking_rules.py
 │   │   └── test_workflows_extended.py
 │   │
 │   ├── ui/
 │   │   ├── conftest.py
+│   │   ├── helpers.py
+│   │   ├── test_cancellation.py
+│   │   ├── test_error_messages.py
+│   │   ├── test_failure_evidence.py
 │   │   └── test_workflows.py
 │   │
 │   └── conftest.py
@@ -178,6 +183,7 @@ careflow-healthcare-qa-automation-test/
 │
 ├── docs/
 │   ├── ARCHITECTURE.md
+│   ├── DEVELOPMENT.md
 │   ├── TEST_PLAN.md
 │   ├── TRACEABILITY.md
 │   ├── REAL_WORLD_SCENARIOS.md
@@ -185,7 +191,9 @@ careflow-healthcare-qa-automation-test/
 │
 ├── Dockerfile
 ├── docker-compose.yml
+├── pyproject.toml
 ├── pytest.ini
+├── requirements.in
 ├── requirements.txt
 ├── LICENSE
 └── README.md
@@ -252,11 +260,47 @@ Open the following URLs:
 | ReDoc | http://127.0.0.1:8000/redoc |
 
 ---
-**Scope and limitations**
 
-CareFlow is a demonstration application
+## Run Automated Tests
+
+### API Regression Tests
+
+```bash
+python -m pytest tests/api -v
+```
+
+### Browser End-to-End Tests
+
+Install Chromium:
+
+```bash
+python -m playwright install chromium
+```
+
+Run the UI test runner:
+
+```bash
+python scripts/run_ui_tests.py
+```
+
+### Code Quality and Coverage
+
+```bash
+ruff check .
+
+python -m pytest tests/api --cov
+```
+
+The build fails if API tests cover less than 95% of the application code.
+
+---
+
+## Scope and Limitations
+
+CareFlow is a demonstration application.
 
 It does not currently implement all controls required for real patient information, including:
+
 - Production authentication and authorization.
 - Role-based access control.
 - Comprehensive data encryption.
@@ -264,13 +308,15 @@ It does not currently implement all controls required for real patient informati
 - HIPAA compliance.
 - Real FHIR integrations.
 - Production EHR interoperability.
+
 Only fictional, synthetic data should be used.
 
-
 ---
-Developer: Jubair Bokht
 
-GitHub: mdjubairbokht
+**Developer:** Jubair Bokht
 
-License
-This project is licensed under the MIT License. See LICENSE for details.
+**GitHub:** [mdjubairbokht](https://github.com/mdjubairbokht)
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
